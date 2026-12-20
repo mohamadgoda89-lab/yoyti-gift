@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>يويتي الغالية 🎀</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:ital,wght@0,700;1,700&display=swap');
+
+    :root {
+      --pink-bg: #ffd6e8;
+      --pink-dark: #ff8fb8;
+      --pink-deep: #d6457d;
+      --text-dark: #4a2334;
+      --card-glass: rgba(255, 255, 255, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe6f0 0%, #ffb8d2 100%);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* إخفاء وإظهار الصفحات */
+    .screen {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== الصفحة الأولى: السيرش ========== */
+    #screen-search {
+      background: linear-gradient(160deg, #ffe3ee 0%, #ffc1d9 100%);
+      justify-content: center;
+    }
+
+    .search-wrapper {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .search-wrapper.move-up {
+      transform: translateY(-90px);
+    }
+
+    .search-bubble {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 50px;
+      padding: 8px 10px 8px 18px;
+      box-shadow: 0 10px 25px rgba(214, 69, 125, 0.22);
+      border: 2px solid #fff;
+      transition: transform 0.3s ease;
+    }
+
+    .search-bubble:focus-within {
+      transform: scale(1.02);
+    }
+
+    .search-bubble input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 16px;
+      color: var(--text-dark);
+      padding: 8px 6px;
+    }
+
+    .search-bubble button {
+      background: var(--pink-deep);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .search-bubble button:hover {
+      background: #b83267;
+      transform: scale(1.05);
+    }
+
+    .hint-text {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #7c3f58;
+      opacity: 0.9;
+    }
+
+    .result-box {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      pointer-events: none;
+      transition: all 0.7s ease;
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .result-box.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .found-text {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .heart-beat {
+      display: inline-block;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    .yoyti-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 4px 15px rgba(214, 69, 125, 0.5);
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.8s ease 0.4s;
+    }
+
+    .result-box.show .yoyti-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== الصفحة الثانية: كارت 2027 (شبه الصورة) ========== */
+    #screen-card {
+      background: radial-gradient(circle at top, #5e3a4c 0%, #301b27 65%, #1c1017 100%);
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* نجوم ولمعة خفيفة في الخلفية */
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, #ffe6b3, transparent),
+        radial-gradient(2px 2px at 80% 20%, #ffd6e8, transparent),
+        radial-gradient(1.5px 1.5px at 50% 60%, #ffffff, transparent),
+        radial-gradient(2px 2px at 15% 75%, #ffe6b3, transparent),
+        radial-gradient(2px 2px at 85% 80%, #ffc1d9, transparent);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .card-2027-content {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+      padding: 20px;
+    }
+
+    .year-num {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #f3d299;
+      text-shadow: 0 4px 20px rgba(243, 210, 153, 0.45);
+      margin-bottom: 6px;
+    }
+
+    .names-line {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 46px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .names-line span {
+      color: #f3d299;
+      margin: 0 8px;
+    }
+
+    .card-sub {
+      font-size: 19px;
+      line-height: 1.8;
+      color: #fceaf1;
+      margin-bottom: 32px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-radius: 50px;
+      padding: 13px 46px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    /* ========== الصفحة الثالثة: أول مرة عرفتك + العداد + الظرف ========== */
+    #screen-memory {
+      background: linear-gradient(180deg, #ffe6f0 0%, #ffd0e3 50%, #ffeef5 100%);
+      justify-content: flex-start;
+      padding-top: 40px;
+      padding-bottom: 60px;
+    }
+
+    .memory-container {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .memory-header {
+      text-align: center;
+    }
+
+    .memory-header h1 {
+      font-size: 28px;
+      color: var(--pink-deep);
+      margin-bottom: 6px;
+    }
+
+    .memory-header p {
+      font-size: 14px;
+      color: #7c3f58;
+    }
+
+    /* مربعات الببل للتاريخ */
+    .bubble-grid {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .bubble-square {
+      background: var(--card-glass);
+      backdrop-filter: blur(8px);
+      border: 2px solid #fff;
+      border-radius: 22px;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px rgba(214, 69, 125, 0.16);
+      transition: transform 0.3s ease;
+    }
+
+    .bubble-square:hover {
+      transform: translateY(-4px);
+    }
+
+    .bubble-square .num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--pink-deep);
+    }
+
+    .bubble-square .label {
+      font-size: 13px;
+      color: #6b3b4f;
+      margin-top: 2px;
+    }
+
+    /* العداد */
+    .counter-card {
+      width: 100%;
+      background: var(--card-glass);
+      border: 2px solid #fff;
+      border-radius: 24px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(214, 69, 125, 0.15);
+    }
+
+    .counter-title {
+      font-size: 14px;
+      color: #7c3f58;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .counter-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      direction: ltr;
+    }
+
+    .c-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 10px 6px;
+      flex: 1;
+      box-shadow: 0 4px 10px rgba(214, 69, 125, 0.1);
+    }
+
+    .c-box .val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--pink-deep);
+      display: block;
+    }
+
+    .c-box .unit {
+      font-size: 12px;
+      color: #7c3f58;
+    }
+
+    /* الجمل الحلوة */
+    .sweet-lines {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.8);
+      border: 2px solid #fff;
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      line-height: 2;
+      font-size: 16px;
+      color: #4a2334;
+      box-shadow: 0 8px 20px rgba(214, 69, 125, 0.12);
+    }
+
+    /* الظرف اللي بيلف */
+    .envelope-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .env-hint {
+      font-size: 13px;
+      color: #7c3f58;
+      font-weight: 600;
+    }
+
+    .flip-card {
+      width: 300px;
+      height: 185px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(214, 69, 125, 0.25);
+      border: 2px solid #fff;
+      padding: 16px;
+    }
+
+    .flip-front {
+      background: linear-gradient(135deg, #ff9ec4 0%, #ff79ad 100%);
+      color: #fff;
+    }
+
+    .env-icon {
+      font-size: 46px;
+      margin-bottom: 6px;
+    }
+
+    .flip-back {
+      background: #fff;
+      color: var(--pink-deep);
+      transform: rotateY(180deg);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.7;
+    }
+
+    /* الصورة الكيوت المدمجة */
+    .cute-art-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #fff;
+      border-radius: 24px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(214, 69, 125, 0.14);
+    }
+
+    .cute-art-card svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .cute-art-caption {
+      font-size: 14px;
+      color: #7c3f58;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الصفحة 1: شريط السيرش البينك -->
+  <section id="screen-search" class="screen active">
+    <div class="search-wrapper" id="searchWrapper">
+      <form class="search-bubble" id="searchForm">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="اكتبي هنا: أحلى حاجة حصلت في حياتي"
+          autocomplete="off"
+        />
+        <button type="submit">بحث</button>
+      </form>
+      <div class="hint-text">ابحثي عن: أحلى حاجة حصلت في حياتي 🎀</div>
+
+      <div class="result-box" id="resultBox">
+        <div class="found-text">
+          <span>لقيتها</span>
+          <span class="heart-beat">💖</span>
+        </div>
+        <div class="yoyti-title">يويتي الغالية 🎀</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الصفحة 2: كارت 2027 (محمد & آية) -->
+  <section id="screen-card" class="screen">
+    <div class="sparkles"></div>
+    <div class="card-2027-content">
+      <div class="year-num">2027</div>
+      <div class="names-line">محمد <span>&amp;</span> آية</div>
+      <p class="card-sub">
+        كل سنة وإحنا دايماً سند لبعض،<br />
+        ويا رب 2027 تكون كلها خير وضحك وفرحة 🤍
+      </p>
+      <button class="pill-btn" id="openMemoryBtn">دوسي هنا 🙈</button>
+    </div>
+  </section>
+
+  <!-- الصفحة 3: أول مرة عرفتك + العداد + الظرف + الصورة -->
+  <section id="screen-memory" class="screen">
+    <div class="memory-container">
+
+      <div class="memory-header">
+        <h1>أول مرة عرفتك ✨</h1>
+        <p>اليوم اللي كسبت فيه أجدع أخت في الدنيا</p>
+      </div>
+
+      <!-- أيقونات مربعة شبه الببل للتاريخ -->
+      <div class="bubble-grid">
+        <div class="bubble-square">
+          <div class="num">20</div>
+          <div class="label">يوم</div>
+        </div>
+        <div class="bubble-square">
+          <div class="num">4</div>
+          <div class="label">شهر</div>
+        </div>
+        <div class="bubble-square">
+          <div class="num">2025</div>
+          <div class="label">سنة</div>
+        </div>
+      </div>
+
+      <!-- عداد الساعات والدقائق والثواني -->
+      <div class="counter-card">
+        <div class="counter-title">عدّى من ساعتها (من الساعة 14:30)</div>
+        <div class="counter-boxes">
+          <div class="c-box">
+            <span class="val" id="days">0</span>
+            <span class="unit">يوم</span>
+          </div>
+          <div class="c-box">
+            <span class="val" id="hours">14</span>
+            <span class="unit">ساعة</span>
+          </div>
+          <div class="c-box">
+            <span class="val" id="minutes">30</span>
+            <span class="unit">دقيقة</span>
+          </div>
+          <div class="c-box">
+            <span class="val" id="seconds">00</span>
+            <span class="unit">ثانية</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- شوية جمل حلوة -->
+      <div class="sweet-lines">
+        أحلى صدفة بجد إننا اتعرفنا في اليوم ده 🌸<br />
+        دايماً وجودك مبهج وضحكتك بتفرح الدنيا،<br />
+        ربنا يديم الأخوة والمعزة اللي بينا ويكتبلك كل الخير دايماً يا رب 🤍
+      </div>
+
+      <!-- الظرف اللي بيلف لما تضغط عليه -->
+      <div class="envelope-section">
+        <div class="env-hint">اضغطي على الظرف عشان يلف 👇</div>
+        <div class="flip-card" id="envelopeCard">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <div class="env-icon">💌</div>
+              <div style="font-weight: 700; font-size: 16px;">رسالة صغيرة ليكي</div>
+            </div>
+            <div class="flip-back">
+              أغلى أخت يويتي<br />ربنا يخليكي 🎀🤍
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- صورة كيوت مرسومة بالكود (تشتغل أوفلاين 100%) -->
+      <div class="cute-art-card">
+        <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffd6e8"/>
+              <stop offset="100%" stop-color="#fff0f6"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="220" rx="20" fill="url(#sky)"/>
+          <!-- سحابة كيوت -->
+          <g fill="#ffffff" opacity="0.9">
+            <circle cx="70" cy="60" r="22"/>
+            <circle cx="95" cy="52" r="26"/>
+            <circle cx="122" cy="60" r="20"/>
+          </g>
+          <g fill="#ffffff" opacity="0.85">
+            <circle cx="215" cy="48" r="16"/>
+            <circle cx="235" cy="44" r="20"/>
+            <circle cx="255" cy="50" r="15"/>
+          </g>
+          <!-- قوس قزح باستيل -->
+          <path d="M55 180 A95 95 0 0 1 245 180" fill="none" stroke="#ff9ec4" stroke-width="14" stroke-linecap="round"/>
+          <path d="M72 180 A78 78 0 0 1 228 180" fill="none" stroke="#ffe0a3" stroke-width="12" stroke-linecap="round"/>
+          <path d="M89 180 A61 61 0 0 1 211 180" fill="none" stroke="#bde0fe" stroke-width="12" stroke-linecap="round"/>
+          <!-- قلوب ونجوم صغيرة -->
+          <text x="142" y="138" font-size="34">🎀</text>
+          <text x="46" y="128" font-size="22">✨</text>
+          <text x="234" y="120" font-size="22">🌸</text>
+          <text x="108" y="192" font-size="20">🤍</text>
+          <text x="180" y="192" font-size="20">💖</text>
+        </svg>
+        <div class="cute-art-caption">يا رب دايماً أيامك كلها ألوان وراحة بال ✨</div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const searchForm = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+    const searchWrapper = document.getElementById('searchWrapper');
+    const resultBox = document.getElementById('resultBox');
+    const screenSearch = document.getElementById('screen-search');
+    const screenCard = document.getElementById('screen-card');
+    const screenMemory = document.getElementById('screen-memory');
+    const openMemoryBtn = document.getElementById('openMemoryBtn');
+    const envelopeCard = document.getElementById('envelopeCard');
+
+    // توحيد الهمزات عشان أي كتابة للجملة تشتغل صح
+    function normalizeArabic(text) {
+      return text
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = normalizeArabic(searchInput.value);
+      const target = normalizeArabic('احلي حاجه حصلت في حياتي');
+
+      if (val === '' || val.includes('احلي حاجه') || val === target) {
+        if (val === '') {
+          searchInput.value = 'أحلى حاجة حصلت في حياتي';
+        }
+        // الببل يطلع لفوق ويظهر "لقيتها 💖" وبعدين "يويتي الغالية 🎀"
+        searchWrapper.classList.add('move-up');
+        resultBox.classList.add('show');
+
+        // بعد 2.8 ثانية ينقل تلقائياً لصفحة كارت 2027
+        setTimeout(() => {
+          screenSearch.classList.remove('active');
+          screenCard.classList.add('active');
+        }, 2800);
+      } else {
+        searchInput.placeholder = 'جربي تكتبي: أحلى حاجة حصلت في حياتي';
+        searchInput.value = '';
+      }
+    });
+
+    // الانتقال لصفحة الذكرى عند الضغط على "دوسي هنا"
+    openMemoryBtn.addEventListener('click', () => {
+      screenCard.classList.remove('active');
+      screenMemory.classList.add('active');
+    });
+
+    // لف الظرف عند الضغط عليه
+    envelopeCard.addEventListener('click', () => {
+      envelopeCard.classList.toggle('flipped');
+    });
+
+    // العداد المباشر من 20/4/2025 الساعة 14:30
+    const startDate = new Date(2025, 3, 20, 14, 30, 0); // الشهر يبدأ من 0 في JS (3 = أبريل)
+
+    function updateCounter() {
+      const now = new Date();
+      let diff = Math.floor((now - startDate) / 1000);
+      if (diff < 0) diff = 0;
+
+      const days = Math.floor(diff / (24 * 3600));
+      diff %= (24 * 3600);
+      const hours = Math.floor(diff / 3600);
+      diff %= 3600;
+      const minutes = Math.floor(diff / 60);
+      const seconds = diff % 60;
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
